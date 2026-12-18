@@ -16,7 +16,17 @@ class Controller:
 
         except ValueError as e:
             self._view.show_alert(f"inserire un numero valido : {e}")
+        self._model.load_artists_with_min_albums(n_alb)
 
+        self._view.txt_result.clear()
+        self._view.txt_result.append(ft.Text(f"Grafo creato : {self._model._graph.}"))
+
+
+
+        self._view.btnArtistsConnected.disabled = False
+        self._view.btnArtistsConnected.disabled = False
+
+        self._view.page.update()
 
 
 

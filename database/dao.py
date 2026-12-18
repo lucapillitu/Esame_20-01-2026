@@ -7,7 +7,7 @@ class DAO:
     def get_artists(n_alb):
 
         conn = DBConnect.get_connection()
-        result = []
+        result = {}
         cursor = conn.cursor(dictionary=True)
         query = """
                 select a.id, a.name 
@@ -20,10 +20,10 @@ class DAO:
         try :
             cursor.execute(query, (n_alb,))
             for row in cursor:
-                 result.append(Artist(id=row['id'], name=row['name']))
+                 result[row['id']] = Artist(id=row['id'], name=row['name'])
         except Exception as e:
             print(f"Errore nell'esecuzione della query 'get_artists' : {e}")
-            result = []
+            result = {}
 
         finally :
             cursor.close()
@@ -50,7 +50,7 @@ class DAO:
             for row in cursor:
                 a1 =row['id1']
                 a2 =row['id2']
-                result.append([a1,a2,row['peso']])
+                result.append([a1,a2,int(row['peso'])])
         except Exception as e:
             print(f"Errore nell'esecuzione della query 'get_artists' : {e}")
             result = []
