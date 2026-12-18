@@ -19,7 +19,8 @@ class Controller:
         self._model.load_artists_with_min_albums(n_alb)
 
         self._view.txt_result.clear()
-        self._view.txt_result.append(ft.Text(f"Grafo creato : {self._model._graph.}"))
+        self._view.txt_result.append(ft.Text(f"Grafo creato : {len(self._model._graph)} nodi (artisti)"
+                                             f"e{self._model._graph.number_of_edges()} archi"))
 
 
 

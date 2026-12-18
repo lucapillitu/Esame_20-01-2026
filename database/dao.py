@@ -20,7 +20,7 @@ class DAO:
         try :
             cursor.execute(query, (n_alb,))
             for row in cursor:
-                 result[row['id']] = Artist(id=row['id'], name=row['name'])
+                 result[int(row['id'])] = Artist(id=int(row['id']), name=row['name'])
         except Exception as e:
             print(f"Errore nell'esecuzione della query 'get_artists' : {e}")
             result = {}
@@ -50,7 +50,7 @@ class DAO:
             for row in cursor:
                 a1 =row['id1']
                 a2 =row['id2']
-                result.append([a1,a2,int(row['peso'])])
+                result.append([a1,a2,row['peso']])
         except Exception as e:
             print(f"Errore nell'esecuzione della query 'get_artists' : {e}")
             result = []
