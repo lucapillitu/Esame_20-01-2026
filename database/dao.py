@@ -60,4 +60,25 @@ class DAO:
             conn.close()
         return result
 
+    @staticmethod
+    def get_artisti_validi(soglia_ms):
+
+        conn = DBConnect.get_connection()
+        result = set()
+        cursor = conn.cursor(dictionary=True)
+        query = """
+                SELECT DISTINCT al.artist_id AS id
+                FROM album al
+                JOIN track t ON t.album_id = al.id
+                WHERE t.milliseconds >= %s
+                """
+        cursor.execute(query, (soglia_ms,))
+
+        for row in cursor:
+            result.add(row['id'])
+
+        cursor.close()
+        conn.close()
+
+        return result
 

@@ -62,6 +62,50 @@ class Controller:
         self._view.update_page()
 
 
+    def search_artist(self,e):
+
+        try:
+            d_min = float(self._view.txtMinDuration.value)
+            if d_min <=0:
+                self._view.show_alert(f"inserire un numero valido, maggiore di zero")
+                return
+
+        except ValueError as e:
+            self._view.show_alert(f"inserire un numero valido : {e}")
+
+
+        try:
+            n_art = int(self._view.txtMaxArtists.value)
+            if n_art <=0 or n_art > len(self._view.ddArtist.options):
+                self._view.show_alert(f"inserire un numero valido, maggiore di zero e o inferiore al numero totale di artisti possibili")
+                return
+
+        except ValueError as f:
+            self._view.show_alert(f"inserire un numero valido : {f}")
+        self._view.txt_result.controls.clear()
+
+        nodi,peso = self._model.build_path(d_min,n_art,self._view.ddArtist.value)
+
+        self._view.txt_result.controls.append(
+            ft.Text(f"Lunghezza {len(nodi)} "))
+
+        for v in nodi:
+            self._view.txt_result.controls.append(
+                ft.Text(f"[{v.id}]: {v.name} "))
+
+        self._view.txt_result.controls.append(
+            ft.Text(f"Peso {peso} "))
+
+
+
+        self._view.update_page()
+
+
+
+
+
+
+
 
 
 

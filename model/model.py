@@ -31,9 +31,43 @@ class Model:
 
 
 
+    def build_path(self,n_min,art,nodo):
+        a = self.get_single_artist(int(nodo))#artista nodo principale
+
+        n_ms = n_min * 60 * 1000
+        self._validi = DAO.get_artisti_validi(n_ms)
+
+        self._best_path = []
+        self._best_peso = -1
+
+        # la partenza stessa deve essere valida
+        if a.id not in self._validi:
+            return [], 0
+
+        self._ricorsione([a], 0, art)
+        return self._best_path, self._best_peso
+
+    def _ricorsione(self, parziale, peso, n_art):
+        # CASO BASE: raggiunta la lunghezza richiesta
+        if len(parziale) == n_art:
+            if peso > self._best_peso:
+                self._best_peso = peso
+                self._best_path = list(parziale)
+            return
+
+        corrente = parziale[-1]
+        for vicino in self._graph.neighbors(corrente):
+            if vicino not in parziale and vicino.id in self._validi:
+                peso_arco = self._graph[corrente][vicino]["weight"]
+                parziale.append(vicino)
+                self._ricorsione(parziale, peso + peso_arco, n_art)
+                parziale.pop()
 
 
 
-    def build_graph(self):
-        pass
+
+
+
+
+
 
